@@ -2,16 +2,7 @@
 
 import { MapPin, Clock, Wallet } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
-
-interface City {
-  name: string
-  province: string
-  tags: string[]
-  slogan: string
-  best_season: string
-  budget_per_day: string
-  description?: string
-}
+import type { City } from '@/app/data/types'
 
 interface CityHeroProps {
   city: City
@@ -20,7 +11,10 @@ interface CityHeroProps {
 export function CityHero({ city }: CityHeroProps) {
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-orange-500 via-red-500 to-pink-500 text-white">
-      <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=1920')] bg-cover bg-center opacity-20" />
+      <div 
+        className="absolute inset-0 bg-cover bg-center opacity-30"
+        style={{ backgroundImage: `url(${city.image || 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=1920'})` }}
+      />
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
       
       <div className="container relative mx-auto px-4 py-16 sm:py-24">

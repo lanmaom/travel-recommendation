@@ -12,6 +12,8 @@ export const guangzhouCity = {
   budget_per_day: '¥300-1000',
   theme: '美食',
   description: '广州，广东省省会，中国南方最大的城市之一。这里有悠久的历史文化，繁华的都市风貌，更有让人流连忘返的粤式美食。',
+  image: 'https://picsum.photos/seed/guangzhou-city/800/400',
+  coordinates: { lng: 113.2644, lat: 23.1291 },
 }
 
 export const guangzhouHotels = [
@@ -27,6 +29,8 @@ export const guangzhouHotels = [
     rating: 4.5,
     distance_to_metro: '距地铁2号线公园前站300米',
     has_breakfast: true,
+    image: 'https://picsum.photos/seed/hotel-1/400/300',
+    coordinates: { lng: 113.2644, lat: 23.1291 },
   },
   {
     id: 'hotel-2',

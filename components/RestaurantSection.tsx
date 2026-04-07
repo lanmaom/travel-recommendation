@@ -4,21 +4,8 @@ import { useState } from 'react'
 import { Star, MapPin, Clock, Utensils, Users, AlertCircle } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-
-interface Restaurant {
-  id: string
-  name: string
-  cuisine: string
-  avg_price: string
-  price_value: number
-  signature_dishes: string
-  open_time: string
-  rating: number
-  district: string
-  description: string
-  meal_type: string
-  need_queue: string
-}
+import type { Restaurant } from '@/app/data/types'
+import { getRestaurantImage } from '@/app/data/images'
 
 interface RestaurantSectionProps {
   restaurants: Restaurant[]
@@ -63,21 +50,27 @@ export function RestaurantSection({ restaurants }: RestaurantSectionProps) {
           {filteredRestaurants.map((restaurant) => (
             <Card key={restaurant.id} className="hover:shadow-lg transition-shadow overflow-hidden">
               <CardContent className="p-0">
-                <div className="bg-gradient-to-br from-orange-100 to-red-100 h-40 flex items-center justify-center">
-                  <span className="text-gray-400 text-sm">餐厅图片</span>
+                <div className="relative h-40 overflow-hidden">
+                  <img 
+                    src={restaurant.image || getRestaurantImage(restaurant.id)}
+                    alt={restaurant.name}
+                    className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                  />
+                  <div className="absolute top-2 right-2 bg-white/90 backdrop-blur-sm rounded-full px-2 py-0.5">
+                    <div className="flex items-center gap-1 text-orange-500">
+                      <Star className="h-3 w-3 fill-current" />
+                      <span className="text-xs font-medium">{restaurant.rating}</span>
+                    </div>
+                  </div>
+                  <div className="absolute bottom-2 left-2">
+                    <Badge className="bg-orange-500 text-white border-0">{restaurant.cuisine}</Badge>
+                  </div>
                 </div>
                 
                 <div className="p-4">
-                  <div className="flex items-start justify-between mb-2">
-                    <h4 className="font-semibold text-gray-900 line-clamp-1">{restaurant.name}</h4>
-                    <div className="flex items-center gap-1 text-orange-500">
-                      <Star className="h-3 w-3 fill-current" />
-                      <span className="text-sm font-medium">{restaurant.rating}</span>
-                    </div>
-                  </div>
+                  <h4 className="font-semibold text-gray-900 line-clamp-1 mb-2">{restaurant.name}</h4>
                   
                   <div className="flex items-center gap-2 mb-2">
-                    <Badge variant="outline" className="text-xs">{restaurant.cuisine}</Badge>
                     {restaurant.need_queue !== '否' && (
                       <Badge variant="secondary" className="text-xs bg-red-50 text-red-600">
                         <AlertCircle className="h-3 w-3 mr-1" />

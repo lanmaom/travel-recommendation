@@ -1,24 +1,12 @@
 'use client'
 
 import { useState } from 'react'
-import { Star, MapPin, Wifi, Coffee, Train } from 'lucide-react'
+import { Star, MapPin, Coffee, Train } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area'
-
-interface Hotel {
-  id: string
-  name: string
-  category: string
-  price_range: string
-  price_min: number
-  price_max: number
-  district: string
-  highlights: string
-  rating: number
-  distance_to_metro?: string
-  has_breakfast: boolean
-}
+import type { Hotel } from '@/app/data/types'
+import { getHotelImage } from '@/app/data/images'
 
 interface HotelSectionProps {
   hotels: Hotel[]
@@ -68,17 +56,21 @@ export function HotelSection({ hotels }: HotelSectionProps) {
             {filteredHotels.map((hotel) => (
               <Card key={hotel.id} className="w-[300px] flex-shrink-0 hover:shadow-lg transition-shadow">
                 <CardContent className="p-4">
-                  <div className="bg-gradient-to-br from-gray-100 to-gray-200 rounded-lg h-32 mb-4 flex items-center justify-center">
-                    <span className="text-gray-400 text-sm">酒店图片</span>
-                  </div>
-                  
-                  <div className="flex items-start justify-between mb-2">
-                    <h4 className="font-semibold text-gray-900 line-clamp-1">{hotel.name}</h4>
-                    <div className="flex items-center gap-1 text-orange-500">
-                      <Star className="h-4 w-4 fill-current" />
-                      <span className="text-sm font-medium">{hotel.rating}</span>
+                  <div className="relative rounded-lg h-32 mb-4 overflow-hidden">
+                    <img 
+                      src={hotel.image || getHotelImage(hotel.id)} 
+                      alt={hotel.name}
+                      className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                    />
+                    <div className="absolute top-2 right-2 bg-white/90 backdrop-blur-sm rounded-full px-2 py-0.5">
+                      <div className="flex items-center gap-1 text-orange-500">
+                        <Star className="h-3 w-3 fill-current" />
+                        <span className="text-xs font-medium">{hotel.rating}</span>
+                      </div>
                     </div>
                   </div>
+                  
+                  <h4 className="font-semibold text-gray-900 line-clamp-1 mb-2">{hotel.name}</h4>
                   
                   <div className="flex items-center gap-1 text-sm text-gray-500 mb-2">
                     <MapPin className="h-3 w-3" />

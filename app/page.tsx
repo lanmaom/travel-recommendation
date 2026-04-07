@@ -1,3 +1,6 @@
+'use client'
+
+import { useEffect } from 'react'
 import { Header } from '@/components/Header'
 import { CityHero } from '@/components/CityHero'
 import { FilterBar } from '@/components/FilterBar'
@@ -9,6 +12,9 @@ import { AttractionSection } from '@/components/AttractionSection'
 import { RestaurantSection } from '@/components/RestaurantSection'
 import { TransportGuide } from '@/components/TransportGuide'
 import { Footer } from '@/components/Footer'
+import { HistoryTab } from '@/components/HistoryTab'
+import { MapSection } from '@/components/MapSection'
+import { useFilters } from '@/app/context/FilterContext'
 import { 
   guangzhouCity, 
   guangzhouHotels, 
@@ -19,17 +25,39 @@ import {
 } from './data/guangzhou'
 
 export default function Home() {
+  const { setSourceData, filteredData } = useFilters()
+
+  useEffect(() => {
+    // 初始化数据源
+    setSourceData({
+      city: guangzhouCity,
+      hotels: guangzhouHotels,
+      attractions: guangzhouAttractions,
+      restaurants: guangzhouRestaurants,
+      routes: guangzhouRoutes,
+      itineraries: guangzhouItineraries,
+    })
+  }, [setSourceData])
+
   return (
     <main className="min-h-screen bg-gradient-to-b from-orange-50 to-white">
       <Header />
       <CityHero city={guangzhouCity} />
       <FilterBar />
       <CityOverview city={guangzhouCity} />
+      <MapSection 
+        city={guangzhouCity}
+        attractions={guangzhouAttractions}
+        hotels={guangzhouHotels}
+        restaurants={guangzhouRestaurants}
+        routes={guangzhouRoutes}
+      />
       <RouteTabs routes={guangzhouRoutes} />
       <ItinerarySection itineraries={guangzhouItineraries} />
-      <HotelSection hotels={guangzhouHotels} />
-      <AttractionSection attractions={guangzhouAttractions} />
-      <RestaurantSection restaurants={guangzhouRestaurants} />
+      <HotelSection hotels={filteredData.hotels.length > 0 ? filteredData.hotels : guangzhouHotels} />
+      <AttractionSection attractions={filteredData.attractions.length > 0 ? filteredData.attractions : guangzhouAttractions} />
+      <RestaurantSection restaurants={filteredData.restaurants.length > 0 ? filteredData.restaurants : guangzhouRestaurants} />
+      <HistoryTab />
       <TransportGuide />
       <Footer />
     </main>

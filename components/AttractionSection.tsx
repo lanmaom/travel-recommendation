@@ -1,24 +1,11 @@
 'use client'
 
 import { useState } from 'react'
-import { Star, Clock, MapPin, Ticket, Users, Zap } from 'lucide-react'
+import { Star, Clock, MapPin, Ticket, Users } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-
-interface Attraction {
-  id: string
-  name: string
-  type: string
-  ticket_price: string
-  price_value: number
-  duration: string
-  open_time: string
-  rating: number
-  description: string
-  transport: string
-  suitable_for: string
-  physical_level: string
-}
+import type { Attraction } from '@/app/data/types'
+import { getAttractionImage } from '@/app/data/images'
 
 interface AttractionSectionProps {
   attractions: Attraction[]
@@ -68,21 +55,27 @@ export function AttractionSection({ attractions }: AttractionSectionProps) {
           {filteredAttractions.map((attraction) => (
             <Card key={attraction.id} className="hover:shadow-lg transition-shadow overflow-hidden">
               <CardContent className="p-0">
-                <div className="bg-gradient-to-br from-blue-100 to-blue-200 h-40 flex items-center justify-center">
-                  <span className="text-gray-400 text-sm">景点图片</span>
+                <div className="relative h-40 overflow-hidden">
+                  <img 
+                    src={attraction.image || getAttractionImage(attraction.id)}
+                    alt={attraction.name}
+                    className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                  />
+                  <div className="absolute top-2 right-2 bg-white/90 backdrop-blur-sm rounded-full px-2 py-0.5">
+                    <div className="flex items-center gap-1 text-orange-500">
+                      <Star className="h-3 w-3 fill-current" />
+                      <span className="text-xs font-medium">{attraction.rating}</span>
+                    </div>
+                  </div>
+                  <div className="absolute bottom-2 left-2">
+                    <Badge className="bg-black/50 text-white border-0">{attraction.type}</Badge>
+                  </div>
                 </div>
                 
                 <div className="p-4">
-                  <div className="flex items-start justify-between mb-2">
-                    <h4 className="font-semibold text-gray-900">{attraction.name}</h4>
-                    <div className="flex items-center gap-1 text-orange-500">
-                      <Star className="h-3 w-3 fill-current" />
-                      <span className="text-sm font-medium">{attraction.rating}</span>
-                    </div>
-                  </div>
+                  <h4 className="font-semibold text-gray-900 mb-2">{attraction.name}</h4>
                   
                   <div className="flex items-center gap-2 mb-2">
-                    <Badge variant="outline" className="text-xs">{attraction.type}</Badge>
                     <Badge className={`text-xs ${levelColors[attraction.physical_level]}`}>
                       {attraction.physical_level}
                     </Badge>
