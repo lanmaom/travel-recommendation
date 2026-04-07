@@ -1,0 +1,121 @@
+'use client'
+
+import { useState } from 'react'
+import { Star, MapPin, Clock, Utensils, Users, AlertCircle } from 'lucide-react'
+import { Card, CardContent } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
+
+interface Restaurant {
+  id: string
+  name: string
+  cuisine: string
+  avg_price: string
+  price_value: number
+  signature_dishes: string
+  open_time: string
+  rating: number
+  district: string
+  description: string
+  meal_type: string
+  need_queue: string
+}
+
+interface RestaurantSectionProps {
+  restaurants: Restaurant[]
+}
+
+const cuisineFilters = ['全部', '粤菜/早茶', '小吃', '甜品', '火锅']
+
+export function RestaurantSection({ restaurants }: RestaurantSectionProps) {
+  const [activeFilter, setActiveFilter] = useState('全部')
+  
+  const filteredRestaurants = activeFilter === '全部' 
+    ? restaurants 
+    : restaurants.filter(r => r.cuisine.includes(activeFilter.replace('/早茶', '')))
+
+  return (
+    <section className="py-12">
+      <div className="container mx-auto px-4">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+          <div>
+            <h3 className="text-2xl font-bold text-gray-900 mb-1">美食推荐</h3>
+            <p className="text-gray-600">{restaurants.length}家精选餐厅，吃遍地道广州味</p>
+          </div>
+          
+          <div className="flex flex-wrap gap-2">
+            {cuisineFilters.map((filter) => (
+              <button
+                key={filter}
+                onClick={() => setActiveFilter(filter)}
+                className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
+                  activeFilter === filter
+                    ? 'bg-orange-500 text-white'
+                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                }`}
+              >
+                {filter}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          {filteredRestaurants.map((restaurant) => (
+            <Card key={restaurant.id} className="hover:shadow-lg transition-shadow overflow-hidden">
+              <CardContent className="p-0">
+                <div className="bg-gradient-to-br from-orange-100 to-red-100 h-40 flex items-center justify-center">
+                  <span className="text-gray-400 text-sm">餐厅图片</span>
+                </div>
+                
+                <div className="p-4">
+                  <div className="flex items-start justify-between mb-2">
+                    <h4 className="font-semibold text-gray-900 line-clamp-1">{restaurant.name}</h4>
+                    <div className="flex items-center gap-1 text-orange-500">
+                      <Star className="h-3 w-3 fill-current" />
+                      <span className="text-sm font-medium">{restaurant.rating}</span>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center gap-2 mb-2">
+                    <Badge variant="outline" className="text-xs">{restaurant.cuisine}</Badge>
+                    {restaurant.need_queue !== '否' && (
+                      <Badge variant="secondary" className="text-xs bg-red-50 text-red-600">
+                        <AlertCircle className="h-3 w-3 mr-1" />
+                        热门
+                      </Badge>
+                    )}
+                  </div>
+                  
+                  <p className="text-sm text-gray-600 mb-2 line-clamp-2">{restaurant.description}</p>
+                  
+                  <div className="text-xs text-gray-500 mb-3">
+                    <span className="font-medium">招牌:</span> {restaurant.signature_dishes}
+                  </div>
+                  
+                  <div className="space-y-1 text-xs text-gray-500">
+                    <div className="flex items-center gap-1">
+                      <Utensils className="h-3 w-3" />
+                      <span>{restaurant.avg_price}</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Clock className="h-3 w-3" />
+                      <span>{restaurant.open_time}</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <MapPin className="h-3 w-3" />
+                      <span>{restaurant.district}</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Users className="h-3 w-3" />
+                      <span>适合: {restaurant.meal_type}</span>
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
